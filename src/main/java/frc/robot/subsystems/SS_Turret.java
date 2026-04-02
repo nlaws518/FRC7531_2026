@@ -52,9 +52,10 @@ public class SS_Turret extends SubsystemBase {
     return position;
   }
 
-  /** Sets the turret speed within boundaries. */
+  /** Sets the turret rotation speed. Will not spin turret past maximums.
+   */
   public void setRawSpeed(double speed) {
-    if (getTurretRotation() < leftMaximum || getTurretRotation() > rightMaximum){
+    if (getTurretRotation() < leftMaximum && getTurretRotation() > rightMaximum){
       turretMotor.set(speed);
     } else {
       turretMotor.set(0);

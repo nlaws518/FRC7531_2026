@@ -120,15 +120,19 @@ public class SS_Shooter extends SubsystemBase {
     Logger.recordOutput("shooterAngle", hoodAngle);
   }
 
+  /** Set the hood to a given angle. */
   public void setHoodAngle(double angle) {
     SmartDashboard.putNumber("targetingAngle", angle);
     Logger.recordOutput("targetingAngle", angle);
+
     targetPosition = (Math.sqrt(Math.pow(hoodRadius*Math.sin(angle) + shooterAxleY, 2) + Math.pow(shooterAxleX - hoodRadius*Math.cos(angle), 2)) - actuatorMinimum)/(maximumExtension);
     hoodLifter.setPosition(MathUtil.clamp(targetPosition, 0.01, 0.8));
+
     SmartDashboard.putNumber("targetPosition", targetPosition);
     Logger.recordOutput("targetPosition", targetPosition);
   }
 
+  /** Set the shooter to given speed. */
   public void setSpeed(double speed) {
     leftShooter.set(-speed);
     rightShooter.set(speed);
