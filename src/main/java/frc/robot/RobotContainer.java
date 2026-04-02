@@ -188,19 +188,7 @@ public class RobotContainer {
     
 
     public RobotContainer() {
-        // switch (drivetrain.alliance) {
-        //     case Red:
-        //     joystickInvert = 1;
-        //     break;
-        //     case Blue:
-        //     joystickInvert = -1;
-        //     break;
-        // }
-
-
         configureBindings();
-
-        //manualTurret.execute();
 
         // Warmup PathPlanner to avoid Java pauses
         FollowPathCommand.warmupCommand().schedule();
@@ -225,19 +213,16 @@ public class RobotContainer {
 
         autoChooser = AutoBuilder.buildAutoChooser("Blue Depot to Neutral");
         SmartDashboard.putData("Auto Mode", autoChooser);
-
-
     }
 
     private void configureBindings() {
-        // Note that X is defined as forward according to WPILib convention,
-        // and Y is defined as to the left according to WPILib convention.
         drivetrain.setDefaultCommand(
-                // Drivetrain will execute this command periodically
-                drivetrain.applyRequest(() -> drive.withVelocityX(-joystickInversion.joystickInvert*joystick.getLeftY() * MaxSpeed) // Drive forward with negative Y (forward)
-                        .withVelocityY(-joystickInversion.joystickInvert*joystick.getLeftX() * MaxSpeed) // Drive left with negative X (left)
-                        .withRotationalRate(-joystick.getRightX() * MaxAngularRate) // Drive counterclockwise with negative X (left)
-                ));
+            // Drivetrain will execute this command periodically
+            drivetrain.applyRequest(() -> drive.withVelocityX(-joystickInversion.joystickInvert*joystick.getLeftY() * MaxSpeed) // Drive forward with negative Y (forward)
+                .withVelocityY(-joystickInversion.joystickInvert*joystick.getLeftX() * MaxSpeed) // Drive left with negative X (left)
+                .withRotationalRate(-joystick.getRightX() * MaxAngularRate) // Drive counterclockwise with negative X (left)
+            )
+        );
 
         turret.setDefaultCommand(manualTurret);
         shooter.setDefaultCommand(manualHood);
@@ -245,8 +230,7 @@ public class RobotContainer {
         hanger.setDefaultCommand(hangerDefault);
         hopper.setDefaultCommand(hopperDefault);
 
-        ///// Joystick 1 ///////////////////////////////////////////////////////////////////////////////////////////////////
-
+        /* Joystick 1 */
         joystick.b().onTrue(joystickInversion);
         joystick.x().onTrue(pivotUp);
         joystick.a().onTrue(pivotDown);
@@ -257,8 +241,7 @@ public class RobotContainer {
         joystick.rightTrigger().whileTrue(manualPivotDown); //Intake out manually
         joystick.povRight().whileTrue(alignTowerCommand);
 
-        ///// Joystick 2////////////////////////////////////////////////////////////////////////////////////////////////////
-        
+        /* Joystick 2 */        
         joystick2.leftTrigger().whileTrue(shootingCommand); //shootingCommand
         joystick2.rightTrigger().whileTrue(startThroatCommand);
         joystick2.a().toggleOnTrue(aimCommand); 
